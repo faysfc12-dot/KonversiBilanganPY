@@ -1,10 +1,43 @@
 # Program Konversi Bilangan
+# Nama  : Fays Yudha Kusuma
+# NPM   : 10125354
+# Kelas : 2KA20
 
 print("     Fays Yudha Kusuma")
 print("     10125354 / 2KA20")
+print()
+print("     PROGRAM KONVERSI BILANGAN")
 
 
-print("       PROGRAM KONVERSI BILANGAN")
+# Fungsi konversi ke desimal
+def ke_desimal(angka, basis):
+    hasil = 0
+
+    for digit in angka.upper():
+        if digit.isdigit():
+            nilai = int(digit)
+        else:
+            nilai = ord(digit) - ord('A') + 10
+
+        hasil = hasil * basis + nilai
+
+    return hasil
+
+
+# Fungsi konversi dari desimal
+def dari_desimal(angka, basis):
+    simbol = "0123456789ABCDEF"
+    hasil = ""
+
+    if angka == 0:
+        return "0"
+
+    while angka > 0:
+        sisa = angka % basis
+        hasil = simbol[sisa] + hasil
+        angka = angka // basis
+
+    return hasil
 
 
 while True:
@@ -20,52 +53,39 @@ while True:
 
     pilih = input("Masukkan pilihan: ")
 
-    # Keluar dari program
     if pilih == "7":
         print("Terima kasih, program selesai!")
         break
 
-    # Biner ke Desimal
     elif pilih == "1":
         angka = input("Masukkan bilangan biner: ")
-
-        hasil = int(angka, 2)
+        hasil = ke_desimal(angka, 2)
         print("Hasil desimal =", hasil)
 
-    # Desimal ke Biner
     elif pilih == "2":
         angka = int(input("Masukkan bilangan desimal: "))
+        hasil = dari_desimal(angka, 2)
+        print("Hasil biner =", hasil)
 
-        hasil = bin(angka)
-        print("Hasil biner =", hasil[2:])
-
-    # Heksadesimal ke Desimal
     elif pilih == "3":
         angka = input("Masukkan bilangan heksadesimal: ")
-
-        hasil = int(angka, 16)
+        hasil = ke_desimal(angka, 16)
         print("Hasil desimal =", hasil)
 
-    # Desimal ke Heksadesimal
     elif pilih == "4":
         angka = int(input("Masukkan bilangan desimal: "))
+        hasil = dari_desimal(angka, 16)
+        print("Hasil heksadesimal =", hasil)
 
-        hasil = hex(angka)
-        print("Hasil heksadesimal =", hasil[2:].upper())
-
-    # Oktal ke Desimal
     elif pilih == "5":
         angka = input("Masukkan bilangan oktal: ")
-
-        hasil = int(angka, 8)
+        hasil = ke_desimal(angka, 8)
         print("Hasil desimal =", hasil)
 
-    # Desimal ke Oktal
     elif pilih == "6":
         angka = int(input("Masukkan bilangan desimal: "))
-
-        hasil = oct(angka)
-        print("Hasil oktal =", hasil[2:])
+        hasil = dari_desimal(angka, 8)
+        print("Hasil oktal =", hasil)
 
     else:
         print("Pilihan tidak tersedia!")
